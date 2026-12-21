@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+backend/.venv/
+venv/
+.pytest_cache/
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Temp screenshots, test artifacts, logs & OS files
+*.log
+*.tmp
+*.bak
+vite.config.js.timestamp-*
+*.png
+*.jpg
+*.jpeg
+screenshots/
+tmp/
+temp/
+.playwright/
+coverage/
+.DS_Store
+Thumbs.db

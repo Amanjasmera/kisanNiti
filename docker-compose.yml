@@ -1,0 +1,23 @@
+services:
+  agribalance_db:
+    image: postgres:15-alpine
+    container_name: agribalance_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-agribalance}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-agribalance}
+      POSTGRES_DB: ${POSTGRES_DB:-agribalance}
+    ports:
+      # Mapped to 5433:5432 because host port 5432 is already in use by netra_postgres
+      - "5433:5432"
+    volumes:
+      - agribalance_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-agribalance} -d ${POSTGRES_DB:-agribalance}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  agribalance_pgdata:
+
